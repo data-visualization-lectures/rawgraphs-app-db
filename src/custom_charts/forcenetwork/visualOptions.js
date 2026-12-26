@@ -119,6 +119,25 @@ export const visualOptions = {
     },
   },
 
+  showLinkValues: {
+    type: 'boolean',
+    label: 'Show links values',
+    default: true,
+    group: 'labels',
+    requiredDimensions: ['size'],
+  },
+
+  autoHideLinkValues: {
+    type: 'boolean',
+    label: 'Auto hide links values',
+    default: true,
+    group: 'labels',
+    requiredDimensions: ['size'],
+    disabled: {
+      showLinkValues: false,
+    },
+  },
+
   nodeColor: {
     type: 'color',
     label: 'Node color',

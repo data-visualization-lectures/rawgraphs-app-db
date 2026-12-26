@@ -2295,9 +2295,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rawgraphs/rawgraphs-charts@https://github.com/data-visualization-lectures/rawgraphs-charts.git#6a76cea6938e3bf776554862c3a2d859b6d7a779":
+"@rawgraphs/rawgraphs-charts@https://github.com/data-visualization-lectures/rawgraphs-charts.git#ce4611beba0fdb70973c0f0021bd7dce5fd6f3c7":
   version: v1.0.1
-  resolution: "@rawgraphs/rawgraphs-charts@https://github.com/data-visualization-lectures/rawgraphs-charts.git#commit=6a76cea6938e3bf776554862c3a2d859b6d7a779"
+  resolution: "@rawgraphs/rawgraphs-charts@https://github.com/data-visualization-lectures/rawgraphs-charts.git#commit=ce4611beba0fdb70973c0f0021bd7dce5fd6f3c7"
   dependencies:
     d3: "npm:^7.2.0"
     d3-contour: "npm:^3.0.1"
@@ -2307,7 +2307,7 @@ __metadata:
     d3-sankey-circular: "npm:^0.34.0"
     d3-voronoi-treemap: "npm:^1.1.1"
     louvain: "npm:^1.2.0"
-  checksum: 10c0/bf48cf03221452a59d3a87a0615fcb1f73da083247ef9250b9ea2355a55474b238482d25d83dcb378b4ff0a4b151ef73e813dbd4518e0a6abde8fdb33023267a
+  checksum: 10c0/b39f268ba6ae861ee25bfccb2492f550002f0a0e91c048a82e7ade6addb74a386e097675b6713a97b6a2510eb7d1b517f89824f335622dab990c9363b14d6d58
   languageName: node
   linkType: hard
 
@@ -14520,7 +14520,7 @@ __metadata:
   resolution: "rawgraphs-frontend@workspace:."
   dependencies:
     "@rawgraphs/rawgraphs-calendar-heatmap": "npm:^1.0.0-beta.8"
-    "@rawgraphs/rawgraphs-charts": "https://github.com/data-visualization-lectures/rawgraphs-charts.git#6a76cea6938e3bf776554862c3a2d859b6d7a779"
+    "@rawgraphs/rawgraphs-charts": "https://github.com/data-visualization-lectures/rawgraphs-charts.git#ce4611beba0fdb70973c0f0021bd7dce5fd6f3c7"
     "@rawgraphs/rawgraphs-core": "npm:^1.0.0-beta.17"
     "@rdfjs-elements/sparql-editor": "npm:0.1.5"
     "@testing-library/jest-dom": "npm:^4.2.4"

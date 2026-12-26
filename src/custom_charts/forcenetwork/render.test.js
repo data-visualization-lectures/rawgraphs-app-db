@@ -282,4 +282,53 @@ describe('Network graph render', () => {
       'The selected node diameter option is not available.'
     )
   })
+
+  describe('links values', () => {
+    const drawValues = (data, options = {}) => {
+      const svg = document.createElementNS(SVG_NS, 'svg')
+      const mapping = { size: { value: 'v' } }
+      const o = { ...baseOptions, ...options }
+      render(svg, data, o, mapping, data, {})
+      return svg
+    }
+    const texts = (svg) =>
+      Array.from(svg.querySelectorAll('#link-values text')).map(
+        (t) => t.textContent
+      )
+    const middle = (line, axis) =>
+      (num(line, `${axis}1`) + num(line, `${axis}2`)) / 2
+
+    test('prints the value of each link in the middle of its line', () => {
+      const svg = drawValues(edges)
+      expect(texts(svg)).toEqual(['8', '7', '6', '5', '4', '3', '2', '1'])
+      // values are drawn from the largest: the first is the last link
+      const line = svg.querySelectorAll('line.link')[7]
+      const value = svg.querySelector('#link-values text')
+      expect(num(value, 'x')).toBeCloseTo(middle(line, 'x'))
+      expect(num(value, 'y')).toBeCloseTo(middle(line, 'y'))
+    })
+
+    test('the values of A → B and B → A are not in the same place', () => {
+      const svg = drawValues([
+        { source: 'A', target: 'B', value: 1 },
+        { source: 'B', target: 'A', value: 2 },
+      ])
+      const [a, b] = svg.querySelectorAll('#link-values text')
+      const distance = Math.hypot(
+        num(a, 'x') - num(b, 'x'),
+        num(a, 'y') - num(b, 'y')
+      )
+      expect(distance).toBeGreaterThan(20)
+    })
+
+    test('does not print floating point noise', () => {
+      const data = [{ source: 'A', target: 'B', value: 0.1 + 0.2 }]
+      expect(texts(drawValues(data))).toEqual(['0.3'])
+    })
+
+    test('prints nothing when turned off or when no size is mapped', () => {
+      expect(texts(drawValues(edges, { showLinkValues: false }))).toEqual([])
+      expect(texts(draw(edges))).toEqual([])
+    })
+  })
 })
