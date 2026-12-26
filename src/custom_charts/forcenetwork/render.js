@@ -1,4 +1,5 @@
 import * as d3 from 'd3'
+import { drawLinkValues } from '@rawgraphs/rawgraphs-charts'
 import { dateFormats } from '@rawgraphs/rawgraphs-core'
 import { isEmpty } from './mapping'
 import { notANumberMessage } from '../shared/aggregation'
@@ -42,6 +43,8 @@ export default function render(
     // labels
     showLabels,
     labelFontSize,
+    showLinkValues,
+    autoHideLinkValues,
     // colors
     nodeColor,
     linkColor,
@@ -236,7 +239,41 @@ export default function render(
       .attr('fill', '#000000')
       .text((d, i) => labels[i])
   }
+
+  if (showLinkValues) {
+    const pairs = new Set(links.map((d) => linkKey(d.source, d.target)))
+    drawLinkValues(svg, links, {
+      mapping,
+      styles: {
+        labelSecondary: {
+          fontFamily: 'Arial, sans-serif',
+          fontSize: `${labelFontSize}px`,
+          fill: '#000000',
+        },
+        labelOutline: {
+          stroke: '#ffffff',
+          strokeWidth: '2px',
+          strokeLinejoin: 'round',
+          paintOrder: 'stroke',
+        },
+      },
+      autoHide: autoHideLinkValues,
+      obstacles: svg.selectAll('.node, .label').nodes(),
+      positions: ({ source, target }) =>
+        // A → B and B → A are drawn on the same line: each value stays in the
+        // half of its own source
+        (pairs.has(linkKey(target, source))
+          ? [0.35, 0.25, 0.42]
+          : [0.5, 0.4, 0.6, 0.3, 0.7]
+        ).map((t) => [
+          source.px + (target.px - source.px) * t,
+          source.py + (target.py - source.py) * t,
+        ]),
+    })
+  }
 }
+
+const linkKey = (source, target) => `${source.index}-${target.index}`
 
 /*
  Largest scale s such that, for every pair of nodes i and j with pos[i] > pos[j],

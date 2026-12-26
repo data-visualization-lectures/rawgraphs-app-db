@@ -95,6 +95,15 @@ export default function useRawgraphsProject({
         },
         {}
       )
+      // Projects saved before the links values existed keep their look: a missing
+      // option would otherwise take its default, which shows the values.
+      if (
+        project.currentChart.visualOptions?.showLinkValues &&
+        patchedOptions.showLinkValues === undefined
+      ) {
+        patchedOptions.showLinkValues = false
+        patchedOptions.autoHideLinkValues = true
+      }
       setVisualOptions(patchedOptions)
     },
     [hydrateFromSavedProject, setCurrentChart, setMapping, setVisualOptions]

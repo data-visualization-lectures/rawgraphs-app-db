@@ -133,6 +133,8 @@
   "chartOptions.Nodes width": "Nodes width",
   "chartOptions.Default": "Default",
   "chartOptions.Show nodes values": "Show nodes values",
+  "chartOptions.Show links values": "Show links values",
+  "chartOptions.Auto hide links values": "Auto hide links values",
   "chartOptions.Links opacity (0-1)": "Links opacity (0-1)",
   "chartOptions.Links blend mode": "Links blend mode",
   "chartOptions.Flows alignment": "Flows alignment",

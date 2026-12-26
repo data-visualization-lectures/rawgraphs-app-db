@@ -202,6 +202,8 @@
   "chartOptions.Nodes width": "ノードの幅",
   "chartOptions.Default": "デフォルト",
   "chartOptions.Show nodes values": "ノードの値を表示",
+  "chartOptions.Show links values": "リンクの値を表示",
+  "chartOptions.Auto hide links values": "重なる値を隠す",
   "chartOptions.Links opacity (0-1)": "リンクの不透明度 (0-1)",
   "chartOptions.Links blend mode": "リンクのブレンドモード",
   "chartOptions.Flows alignment": "フローの配置",
